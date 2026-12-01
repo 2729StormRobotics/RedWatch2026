@@ -21,3 +21,4 @@ public interface kickerIO {
   /** Stop the motor. */
   default void stop() {}
 }
+
