@@ -52,6 +52,7 @@ import swervelib.parser.SwerveParser;
 import yams.mechanisms.config.SwerveDriveConfig;
 import yams.mechanisms.swerve.SwerveDrive;
 import yams.mechanisms.swerve.SwerveModule;
+import yams.motorcontrollers.SmartMotorController;
 import yams.motorcontrollers.SmartMotorControllerConfig.TelemetryVerbosity;
 
 /**
@@ -108,6 +109,20 @@ public class Drive extends SubsystemBase {
                 MetersPerSecond.of(maxSpeedMetersPerSec),
                 RadiansPerSecond.of(maxSpeedMetersPerSec / driveBaseRadius));
     swerveDrive = SwerveParser.createSwerveDrive(config);
+
+    // Workaround for YAGSL 2026.10.03: the parser creates each azimuth controller (cached by CAN ID)
+    // BEFORE it adds the absolute encoder, zero offset and feedback-sensor options to the shared
+    // config, and the second lookup returns the cached controller without re-applying anything. So
+    // the offset in modules/*.json never reached the Spark and the azimuth read the relative encoder.
+    // The shared config is complete by now, so apply it again.
+    for (SwerveModule module : swerveDrive.getModules()) {
+      SmartMotorController azimuth = module.getAzimuthMotorController();
+      boolean applied = azimuth.applyConfig(azimuth.getConfig());
+      if (!applied) {
+        DriverStation.reportError(
+            "Drive: failed to apply azimuth config for module " + module.getName(), false);
+      }
+    }
 
     AutoBuilder.configure(
         this::getPose,
