@@ -1,5 +1,6 @@
 package frc.robot.subsystems.drive;
 
+import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
@@ -148,6 +149,17 @@ public class Drive extends SubsystemBase {
       Logger.recordOutput("Drive/Gyro/YawVelocityRadPerSec", getYawVelocityRadPerSec());
     }
     gyroDisconnectedAlert.set(pigeon != null && !gyroConnected);
+
+    // Offset calibration: with a wheel pointed straight forward, RawAbsoluteDeg is the value to put
+    // in that module's absoluteEncoderOffset, after which AzimuthDeg should read 0. RawAbsoluteDeg
+    // does not change when the offset changes (by design); AzimuthDeg should.
+    SwerveModule[] modules = swerveDrive.getModules();
+    for (SwerveModule module : modules) {
+      String key = "Drive/Modules/" + module.getName();
+      Logger.recordOutput(key + "/RawAbsoluteDeg", module.getRawAbsoluteEncoderAngle().in(Degrees));
+      Logger.recordOutput(
+          key + "/AzimuthDeg", module.getAzimuthMotorController().getMechanismPosition().in(Degrees));
+    }
 
     if (!poseInitialized && DriverStation.getAlliance().isPresent()) {
       setPose(AllianceFlipUtil.apply(Pose2d.kZero));
