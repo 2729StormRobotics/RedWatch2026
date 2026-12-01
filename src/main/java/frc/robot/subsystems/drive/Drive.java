@@ -16,6 +16,7 @@ import com.ctre.phoenix6.StatusCode;
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.hardware.Pigeon2;
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.revrobotics.spark.SparkMax;
 import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import com.pathplanner.lib.pathfinding.Pathfinding;
@@ -159,6 +160,24 @@ public class Drive extends SubsystemBase {
       Logger.recordOutput(key + "/RawAbsoluteDeg", module.getRawAbsoluteEncoderAngle().in(Degrees));
       Logger.recordOutput(
           key + "/AzimuthDeg", module.getAzimuthMotorController().getMechanismPosition().in(Degrees));
+
+      // Read straight from the Spark, independent of YAMS: what the device actually holds.
+      if (module.getAzimuthMotorController().getMotorController() instanceof SparkMax spark) {
+        Logger.recordOutput(
+            key + "/Spark/ZeroOffsetDeg", spark.configAccessor.absoluteEncoder.getZeroOffset() * 360.0);
+        Logger.recordOutput(
+            key + "/Spark/AbsInverted", spark.configAccessor.absoluteEncoder.getInverted());
+        Logger.recordOutput(
+            key + "/Spark/AbsPositionConvFactor",
+            spark.configAccessor.absoluteEncoder.getPositionConversionFactor());
+        Logger.recordOutput(
+            key + "/Spark/AbsPositionDeg", spark.getAbsoluteEncoder().getPosition() * 360.0);
+        Logger.recordOutput(
+            key + "/Spark/RelativePositionDeg", spark.getEncoder().getPosition() * 360.0);
+        Logger.recordOutput(
+            key + "/Spark/FeedbackSensor",
+            spark.configAccessor.closedLoop.getFeedbackSensor().toString());
+      }
     }
 
     if (!poseInitialized && DriverStation.getAlliance().isPresent()) {
