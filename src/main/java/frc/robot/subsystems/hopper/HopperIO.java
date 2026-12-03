@@ -1,12 +1,7 @@
-public class HopperIO {
+package frc.robot.subsystems.hopper;
+
+public interface HopperIO {
     
-}
-
-
-
-
-
-
 
 // Run the Hopper Motor //
 
@@ -18,7 +13,4 @@ default void motor_run(double volts) {}
 default void motor_stop() {}
 
 
-
-
-
-
+}
