@@ -1,3 +1,4 @@
+
 // Copyright 2021-2024 FRC 6328
 // http://github.com/Mechanical-Advantage
 //
@@ -86,9 +87,6 @@ import frc.robot.subsystems.hopper.HopperIOSim;
 import frc.robot.subsystems.hopper.HopperConstants;
 import frc.robot.commandgroups.HopperBackwardsIntake;
 
-
-
-
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
  * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
@@ -173,7 +171,7 @@ public class RobotContainer {
         intake = new Intake(new IntakeIOSim(driveSimulation));
         hopper = new Hopper(new HopperIOSim());
         // climber = new Climb(new ClimbIOSim());
-        
+
         // Vision subsystem with simulation IO (no vision data)
         vision =
             new Vision(
@@ -251,7 +249,7 @@ public class RobotContainer {
             hopper.runContinuous(),
             Commands.run(() -> kicker.setPercent(1), kicker),
             Commands.run(() -> shooter.setFlywheelVelocity(285), shooter)))).withTimeout(5));
-            
+
     NamedCommands.registerCommand("StartShots5seconds", new SequentialCommandGroup(
         // 1. Prep shooter state
         new InstantCommand(() -> {
@@ -268,32 +266,31 @@ public class RobotContainer {
 
         // 3. Stop all subsystems after 5 seconds
         Commands.parallel(
-            hopper.stopCommand(),
+            Commands.runOnce(hopper::motor_stop, hopper),
             new InstantCommand(() -> kicker.stop(), kicker),
-            intake.stopCommand(),
-            new InstantCommand (() -> hopper.stop())
+            intake.stopCommand()
         )
     )
 );
 
-    NamedCommands.registerCommand("StartShots5secondsAdjusted", 
+    NamedCommands.registerCommand("StartShots5secondsAdjusted",
         new SequentialCommandGroup(
             // 1. Prep shooter state
             new InstantCommand(() -> {
                 shooter.enableMoveAndShoot();
                 shooter.setFlywheelArmed(true);
             }, shooter),
-    
+
             // 2. Run feeding and shooting for 5 seconds
             Commands.parallel(
                 hopper.runContinuous(),
                 Commands.run(() -> kicker.setPercent(1), kicker),
                 Commands.run(() -> shooter.setFlywheelVelocity(245), shooter)
             ).withTimeout(5),
-    
+
             // 3. Stop all subsystems after 5 seconds
             Commands.parallel(
-                hopper.stopCommand(),
+                Commands.runOnce(hopper::motor_stop, hopper),
                 new InstantCommand(() -> kicker.stop(), kicker),
                 new InstantCommand(() -> shooter.disableMoveAndShoot(), shooter)
             )
@@ -327,7 +324,7 @@ public class RobotContainer {
         shooter.armFlywheelAuto()));
     // StopShooting
     NamedCommands.registerCommand("StopShooting", Commands.parallel(
-        hopper.stopCommand(),
+        Commands.runOnce(hopper::motor_stop, hopper),
         new InstantCommand(() -> kicker.stop(), kicker),
         shooter.stopShootingAuto()));
         //Set up auto routines chooser
@@ -345,9 +342,11 @@ public class RobotContainer {
         "Drive SysId (Quasistatic Reverse)",
         drive.sysIdQuasistatic(SysIdRoutine.Direction.kReverse));
     autoChooser.addOption(
-        "Drive SysId (Dynamic Forward)", drive.sysIdDynamic(SysIdRoutine.Direction.kForward));
+        "Drive SysId (Dynamic Forward)",
+        drive.sysIdDynamic(SysIdRoutine.Direction.kForward));
     autoChooser.addOption(
-        "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
+        "Drive SysId (Dynamic Reverse)",
+        drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
 
     // Configure the button bindings
     configureButtonBindings();
@@ -366,7 +365,6 @@ public class RobotContainer {
     //     shooter.runTestFlywheelCommand());
     // flyWheelTrigger.onTrue(new InstantCommand( () -> shooter.setFlywheelArmed(true)));
     // flyWheelTrigger.onFalse(new InstantCommand( () -> shooter.setFlywheelArmed(false)));
-    
 
     // PASS_LOCK.onTrue(shooter.passCommand());
     // PASS_LOCK.onFalse(shooter.stopPass());
@@ -401,7 +399,7 @@ public class RobotContainer {
 
     ReverseHopperTrigger.onFalse(
         Commands.parallel(
-            hopper.stopCommand(),
+            Commands.runOnce(hopper::motor_stop, hopper),
             Commands.run(() -> kicker.setPercent(0), kicker)));
     // ReverseHopperTrigger.onFalse(
     //     Commands.parallel(
@@ -415,19 +413,19 @@ public class RobotContainer {
             intake.intakeCommand()));
     HopperTrigger.onFalse(
         Commands.parallel(
-            hopper.stopCommand(),
+            Commands.runOnce(hopper::motor_stop, hopper),
             intake.stopCommand()));
 
     // HopperOutake.whileTrue(HopperBackwardsIntake.getCommand(intake, hopper, shooter, kicker));
     // HopperOutake.onFalse(HopperBackwardsIntake.getStopCommand(intake, hopper, shooter, kicker));
-    
+
     enableMoveShoot.onTrue(shooter.armFlywheelLookupCommand());
     disableMoveShoot.onTrue(shooter.disarmFlywheelLookupCommand());
 
     // Add command scheduler to SmartDashboard for debugging
     SmartDashboard.putData("commandscheduler", CommandScheduler.getInstance());
 
-    // Set default drive command - field-relative joystick drive
+    // Set default drive command - field-rela//tive joystick drive
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(drive, DRIVE_FORWARD, DRIVE_STRAFE, DRIVE_ROTATE));
 

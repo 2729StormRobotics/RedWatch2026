@@ -33,7 +33,7 @@ public final class HopperBackwardsIntake {
   public static Command getStopCommand(Intake intake, Hopper hopper, Shooter shooter, kicker kicker) {
     // On release, explicitly command all subsystems to stop instead of continuing to run.
     return Commands.parallel(
-            hopper.stopCommand(),
+            Commands.runOnce(hopper::motor_stop, hopper),
             Commands.runOnce(shooter::stop, shooter),
             Commands.runOnce(kicker::stop, kicker))
         .withName("backwardsStop");

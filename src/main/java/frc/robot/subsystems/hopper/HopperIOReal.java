@@ -11,6 +11,8 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.REVLibError;
 import com.revrobotics.spark.SparkBase;
 import java.util.function.Supplier;
+
+import frc.robot.subsystems.kicker.kickerIO.kickerIOInputs;
 import frc.robot.util.SparkIdleModeTuner;
 
 public class HopperIOReal implements HopperIO{
@@ -35,7 +37,6 @@ public HopperIOReal() {
         );
     }
     
-
 
 
         

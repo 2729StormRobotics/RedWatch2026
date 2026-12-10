@@ -5,7 +5,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import org.littletonrobotics.junction.Logger;
 
 public class kicker extends SubsystemBase {
-  private final kickerIO io;
+  private final kickerIO io; 
   private final kickerIOInputsAutoLogged inputs = new kickerIOInputsAutoLogged(); 
 
   public kicker(kickerIO io) {

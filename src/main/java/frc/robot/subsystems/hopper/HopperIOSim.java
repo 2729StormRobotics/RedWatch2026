@@ -35,32 +35,32 @@ public class HopperIOSim implements HopperIO {
         DCMotor.getNEO(2));
   }
 
-  @Override
-  public void updateInputs(HopperIOInputs inputs) {
-    // 1. Calculate current position
-    double currentPos = motorSim.getAngularPositionRotations() * kMetersPerRotation;
+  // @Override
+  // public void updateInputs(HopperIOInputs inputs) {
+  //   // 1. Calculate current position
+  //   double currentPos = motorSim.getAngularPositionRotations() * kMetersPerRotation;
     
-    // 2. Hard Stop Logic: Prevent driving past physical limits in simulation
-    double effectiveVolts = appliedVolts;
-    if (currentPos <= kMinExtension && appliedVolts < 0) {
-      effectiveVolts = 0; // Can't retract past bottom
-    } else if (currentPos >= kMaxExtension && appliedVolts > 0) {
-      effectiveVolts = 0; // Can't extend past top
-    }
+  //   // 2. Hard Stop Logic: Prevent driving past physical limits in simulation
+  //   double effectiveVolts = appliedVolts;
+  //   if (currentPos <= kMinExtension && appliedVolts < 0) {
+  //     effectiveVolts = 0; // Can't retract past bottom
+  //   } else if (currentPos >= kMaxExtension && appliedVolts > 0) {
+  //     effectiveVolts = 0; // Can't extend past top
+  //   }
 
-    // 3. Update the simulation
-    motorSim.setInputVoltage(effectiveVolts);
-    motorSim.update(LOOP_PERIOD_SECS);
+  //   // 3. Update the simulation
+  //   motorSim.setInputVoltage(effectiveVolts);
+  //   motorSim.update(LOOP_PERIOD_SECS);
 
-    // 4. Update Logged Inputs
-    inputs.appliedVolts = effectiveVolts; 
-    // Total current draw is the sum of both motors in the simulation
-    inputs.currentAmps = Math.abs(motorSim.getCurrentDrawAmps());
-    inputs.temperatureCelsius = 25.0;
-  }
+  //   // 4. Update Logged Inputs
+  //   inputs.appliedVolts = effectiveVolts; 
+  //   // Total current draw is the sum of both motors in the simulation
+  //   inputs.currentAmps = Math.abs(motorSim.getCurrentDrawAmps());
+  //   inputs.temperatureCelsius = 25.0;
+  // }
 
   @Override
-  public void setVoltage(double volts) {
+  public void motor_run(double volts) {
     // Correctly clamp and store intended voltage
     appliedVolts = MathUtil.clamp(volts, -12.0, 12.0);
   }
@@ -68,7 +68,7 @@ public class HopperIOSim implements HopperIO {
 
 
   @Override
-  public void stop() {
+  public void motor_stop() {
     appliedVolts = 0.0;
   }
 }

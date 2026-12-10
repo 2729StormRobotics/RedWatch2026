@@ -13,4 +13,6 @@ default void motor_run(double volts) {}
 default void motor_stop() {}
 
 
+default void updateInputs(HopperIOInputsAutoLogged inputs) {}
+
 }
