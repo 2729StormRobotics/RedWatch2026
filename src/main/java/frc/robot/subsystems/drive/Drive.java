@@ -115,14 +115,19 @@ public class Drive extends SubsystemBase {
     // config, and the second lookup returns the cached controller without re-applying anything. So
     // the offset in modules/*.json never reached the Spark and the azimuth read the relative encoder.
     // The shared config is complete by now, so apply it again.
-    // for (SwerveModule module : swerveDrive.getModules()) {
-    //   SmartMotorController azimuth = module.getAzimuthMotorController();
-    //   boolean applied = azimuth.applyConfig(azimuth.getConfig());
-    //   if (!applied) {
-    //     DriverStation.reportError(
-    //         "Drive: failed to apply azimuth config for module " + module.getName(), false);
-    //   }
-    // }
+      for (SwerveModule module : swerveDrive.getModules()) {
+      SmartMotorController azimuth = module.getAzimuthMotorController();
+      // Keep YAGSL's absoluteEncoderInverted: a reset would wipe it and the modules spin.
+      azimuth.getConfig().withResetPreviousConfig(false);
+      // YAGSL wraps the azimuth loop over -0.5..0.5 rotations, but the REV encoder reports 0..1.
+      // Zero-center the encoder so the two match (forward = 0 is no longer at the wrap point).
+      azimuth.getConfig().withExternalEncoderDiscontinuityPoint(Rotations.of(0.5));
+      boolean applied = azimuth.applyConfig(azimuth.getConfig());
+      if (!applied) {
+        DriverStation.reportError(
+            "Drive: failed to apply azimuth config for module " + module.getName(), false);
+      }
+    }
 
     AutoBuilder.configure(
         this::getPose,
