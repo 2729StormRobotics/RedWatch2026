@@ -75,11 +75,6 @@ public class Robot extends LoggedRobot {
         Logger.addDataReceiver(new NT4Publisher());
         break;
 
-      case TEST:
-        // Test mode - same as simulation
-        Logger.addDataReceiver(new NT4Publisher());
-        break;
-
       case REPLAY:
         // Replaying a log, set up replay source
         setUseTiming(false); // Run as fast as possible
@@ -102,12 +97,6 @@ public class Robot extends LoggedRobot {
     // Configure field flipping before autonomous paths are loaded.
     com.pathplanner.lib.util.FlippingUtil.fieldSizeX = FieldConstants.fieldLength;
     com.pathplanner.lib.util.FlippingUtil.fieldSizeY = FieldConstants.fieldWidth;
-    for (var tag : FieldConstants.aprilTagLayout.getTags()) {
-      var field = new edu.wpi.first.wpilibj.smartdashboard.Field2d();
-      field.setRobotPose(tag.pose.toPose2d());
-      SmartDashboard.putData("Tag" + tag.ID, field);
-      Logger.recordOutput("Field/AprilTags/Tag" + tag.ID, tag.pose);
-    }
 
     // Instantiate our RobotContainer. This will perform all our button bindings,
     // and put our autonomous chooser on the dashboard.
