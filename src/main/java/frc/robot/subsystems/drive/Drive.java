@@ -115,14 +115,14 @@ public class Drive extends SubsystemBase {
     // config, and the second lookup returns the cached controller without re-applying anything. So
     // the offset in modules/*.json never reached the Spark and the azimuth read the relative encoder.
     // The shared config is complete by now, so apply it again.
-    for (SwerveModule module : swerveDrive.getModules()) {
-      SmartMotorController azimuth = module.getAzimuthMotorController();
-      boolean applied = azimuth.applyConfig(azimuth.getConfig());
-      if (!applied) {
-        DriverStation.reportError(
-            "Drive: failed to apply azimuth config for module " + module.getName(), false);
-      }
-    }
+    // for (SwerveModule module : swerveDrive.getModules()) {
+    //   SmartMotorController azimuth = module.getAzimuthMotorController();
+    //   boolean applied = azimuth.applyConfig(azimuth.getConfig());
+    //   if (!applied) {
+    //     DriverStation.reportError(
+    //         "Drive: failed to apply azimuth config for module " + module.getName(), false);
+    //   }
+    // }
 
     AutoBuilder.configure(
         this::getPose,
@@ -130,7 +130,7 @@ public class Drive extends SubsystemBase {
         this::getChassisSpeeds,
         this::runVelocity,
         new PPHolonomicDriveController(
-            new PIDConstants(5.0, 0.0, 0.0), new PIDConstants(3.0, 0.0, 0.0)),
+            new PIDConstants(0.001, 0.0, 0.1), new PIDConstants(0.00001, 0.0, .1)),
         ppConfig,
         () -> DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red,
         this);
