@@ -93,7 +93,6 @@ public final class DriveConstants {
   // ═══════════════════════════════════════════════════════════════════════════
   // CAN IDs - TODO: match the real wiring
   // ═══════════════════════════════════════════════════════════════════════════
-  public static final int pigeonCanId = 20;
 
   // Drive Vortex on SparkFlex
   public static final int frontLeftDriveCanId = 2;
