@@ -95,22 +95,22 @@ public final class DriveConstants {
   // ═══════════════════════════════════════════════════════════════════════════
 
   // Drive Vortex on SparkFlex
-  public static final int frontLeftDriveCanId = 2;
-  public static final int frontRightDriveCanId = 4;
-  public static final int backLeftDriveCanId = 6;
-  public static final int backRightDriveCanId = 8;
+  public static final int frontLeftDriveCanId = 11; 
+  public static final int frontRightDriveCanId = 21; 
+  public static final int backLeftDriveCanId = 31; 
+  public static final int backRightDriveCanId = 41;
 
   // Turn Vortex on SparkFlex
-  public static final int frontLeftTurnCanId = 1;
-  public static final int frontRightTurnCanId = 3;
-  public static final int backLeftTurnCanId = 5;
-  public static final int backRightTurnCanId = 7;
+  public static final int frontLeftTurnCanId = 10;
+  public static final int frontRightTurnCanId = 20;
+  public static final int backLeftTurnCanId = 30;
+  public static final int backRightTurnCanId = 40;
 
   // CTRE through-bore encoders (CANcoders), one per module, on the module's output shaft
-  public static final int frontLeftEncoderCanId = 11;
-  public static final int frontRightEncoderCanId = 12;
-  public static final int backLeftEncoderCanId = 13;
-  public static final int backRightEncoderCanId = 14;
+  public static final int frontLeftEncoderCanId = 1;
+  public static final int frontRightEncoderCanId = 2;
+  public static final int backLeftEncoderCanId = 3;
+  public static final int backRightEncoderCanId = 4;
 
   // ═══════════════════════════════════════════════════════════════════════════
   // MODULE ZERO ROTATIONS (absolute encoder offsets) - TODO: calibrate
@@ -137,7 +137,7 @@ public final class DriveConstants {
       (2.0 * Math.PI) / 60.0 / driveMotorReduction; // rad/s per motor RPM
 
   // Velocity PID (on-controller). Feedforward does most of the work.
-  public static final double driveKp = 0.0045; // TODO tune
+  public static final double driveKp = 0.0001; // TODO tune
   public static final double driveKi = 0.0;
   public static final double driveKd = 0.0;
 
