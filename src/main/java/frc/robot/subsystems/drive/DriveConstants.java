@@ -144,7 +144,7 @@ public final class DriveConstants {
   // Feedforward: volts = kS * sign(v) + kV * v   (v in wheel rad/s)
   // kV default is 12 V / theoretical free wheel speed (rad/s). Characterize to refine.
   public static final double driveKs = 0.1; // TODO characterize
-  public static final double driveKv =
+  public static final double driveKv = 
       12.0 / (vortexFreeSpeedRpm * 2.0 * Math.PI / 60.0 / driveMotorReduction);
 
   // Simulation values
@@ -165,7 +165,7 @@ public final class DriveConstants {
 
   // Turn PID runs on the roboRIO (the CANcoder can't feed the Flex directly).
   // Output is VOLTS per radian of error.
-  public static final double turnKp = 8.0; // TODO tune
+  public static final double turnKp = 0.00001; // TODO tune
   public static final double turnKi = 0.0;
   public static final double turnKd = 0.0;
 
