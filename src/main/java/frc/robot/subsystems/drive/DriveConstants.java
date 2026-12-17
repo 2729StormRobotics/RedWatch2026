@@ -165,9 +165,9 @@ public final class DriveConstants {
 
   // Turn PID runs on the roboRIO (the CANcoder can't feed the Flex directly).
   // Output is VOLTS per radian of error.
-  public static final double turnKp = 0.00001; // TODO tune
+  public static final double turnKp = 0.75; // TODO tune
   public static final double turnKi = 0.0;
-  public static final double turnKd = 0.0;
+  public static final double turnKd = 0.001;
 
   // Simulation values
   public static final double turnSimP = 8.0;
