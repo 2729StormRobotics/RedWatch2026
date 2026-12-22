@@ -33,13 +33,14 @@ public final class DriveConstants {
   public static final double frameWidthMeters = Units.inchesToMeters(26.0); // TODO
 
   /**
-   * Distance between left and right wheel centers (the Y axis). Measure between module wheel
+   * Distance between left and 
+   * right wheel centers (the Y axis). Measure between module wheel
    * contact centers, NOT the frame edges.
    */
-  public static final double trackWidth = Units.inchesToMeters(22.5); // TODO
+  public static final double trackWidth = Units.inchesToMeters(16.5); // TODO
 
   /** Distance between front and back wheel centers (the X axis). */
-  public static final double wheelBase = Units.inchesToMeters(26.5); // TODO
+  public static final double wheelBase = Units.inchesToMeters(34 + 5/8); // TODO
 
   /** Distance from robot center to a module (used for max angular speed). */
   public static final double driveBaseRadius = Math.hypot(trackWidth / 2.0, wheelBase / 2.0);
@@ -107,10 +108,10 @@ public final class DriveConstants {
   public static final int backRightTurnCanId = 40;
 
   // CTRE through-bore encoders (CANcoders), one per module, on the module's output shaft
-  public static final int frontLeftEncoderCanId = 1;
+  public static final int frontLeftEncoderCanId = 4;
   public static final int frontRightEncoderCanId = 2;
   public static final int backLeftEncoderCanId = 3;
-  public static final int backRightEncoderCanId = 4;
+  public static final int backRightEncoderCanId = 1;
 
   // ═══════════════════════════════════════════════════════════════════════════
   // MODULE ZERO ROTATIONS (absolute encoder offsets) - TODO: calibrate
@@ -118,10 +119,10 @@ public final class DriveConstants {
   // 1. Point all wheels straight forward (bevel gears the same way)
   // 2. Read each module's absolute encoder position (radians) from the log
   // 3. Enter those values here
-  public static final Rotation2d frontLeftZeroRotation = Rotation2d.fromRadians(0.0);
-  public static final Rotation2d frontRightZeroRotation = Rotation2d.fromRadians(0.0);
-  public static final Rotation2d backLeftZeroRotation = Rotation2d.fromRadians(0.0);
-  public static final Rotation2d backRightZeroRotation = Rotation2d.fromRadians(0.0);
+  public static final Rotation2d frontLeftZeroRotation = Rotation2d.fromRotations(-0.25 + 0.42236328125000006);
+  public static final Rotation2d frontRightZeroRotation = Rotation2d.fromRotations(0.053564453124999856-.25);
+  public static final Rotation2d backLeftZeroRotation = Rotation2d.fromRotations(0.45402560763888883 -.25 + 0.5);
+  public static final Rotation2d backRightZeroRotation = Rotation2d.fromRotations(0.2905273437);
 
   // ═══════════════════════════════════════════════════════════════════════════
   // DRIVE MOTOR (NEO Vortex)
@@ -137,7 +138,7 @@ public final class DriveConstants {
       (2.0 * Math.PI) / 60.0 / driveMotorReduction; // rad/s per motor RPM
 
   // Velocity PID (on-controller). Feedforward does most of the work.
-  public static final double driveKp = 0.0001; // TODO tune
+  public static final double driveKp = 0.005; // TODO tune
   public static final double driveKi = 0.0;
   public static final double driveKd = 0.0;
 
@@ -148,7 +149,7 @@ public final class DriveConstants {
       12.0 / (vortexFreeSpeedRpm * 2.0 * Math.PI / 60.0 / driveMotorReduction);
 
   // Simulation values
-  public static final double driveSimP = 0.05;
+  public static final double driveSimP = 0.0;
   public static final double driveSimD = 0.0;
   public static final double driveSimKs = 0.0;
   public static final double driveSimKv = driveKv;
@@ -158,16 +159,16 @@ public final class DriveConstants {
   // ═══════════════════════════════════════════════════════════════════════════
   public static final DCMotor turnGearbox = DCMotor.getNeoVortex(1);
   public static final int turnMotorCurrentLimit = 40; // Amps
-  public static final boolean turnInverted = false; // TODO
+  public static final boolean[] turnInverted = {true, true, true, true}; // TODO
 
   // CANcoder (absolute). Flip if the module turns the wrong way / oscillates when it moves.
-  public static final boolean turnEncoderInverted = false; // TODO
+  public static final boolean[] turnEncoderInverted = {false, false, false, false}; // TODO
 
   // Turn PID runs on the roboRIO (the CANcoder can't feed the Flex directly).
   // Output is VOLTS per radian of error.
-  public static final double turnKp = 0.75; // TODO tune
+  public static final double turnKp = 1; // TODO tune
   public static final double turnKi = 0.0;
-  public static final double turnKd = 0.001;
+  public static final double turnKd = 0.000;
 
   // Simulation values
   public static final double turnSimP = 8.0;

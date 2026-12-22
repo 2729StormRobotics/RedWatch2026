@@ -41,6 +41,9 @@ public class Module {
     io.updateInputs(inputs);
     Logger.processInputs("Drive/Module" + Integer.toString(index), inputs);
 
+
+    Logger.recordOutput("Drive/Module" + Integer.toString(index) + "/TurnAngleDeg", inputs.turnPosition.getDegrees());
+    Logger.recordOutput("Drive/Module" + Integer.toString(index) + "/TurnAngleRot", inputs.turnPosition.getRotations());
     // Calculate positions for odometry
     int sampleCount = inputs.odometryTimestamps.length; // All signals are sampled together
     odometryPositions = new SwerveModulePosition[sampleCount];

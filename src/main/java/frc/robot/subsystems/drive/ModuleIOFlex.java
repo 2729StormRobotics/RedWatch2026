@@ -173,7 +173,7 @@ public class ModuleIOFlex implements ModuleIO {
     // Configure turn motor (output only, the CANcoder provides position)
     var turnConfig = new SparkFlexConfig();
     turnConfig
-        .inverted(turnInverted)
+        .inverted(turnInverted[module])
         .idleMode(IdleMode.kBrake)
         .smartCurrentLimit(turnMotorCurrentLimit)
         .voltageCompensation(12.0);
@@ -192,7 +192,7 @@ public class ModuleIOFlex implements ModuleIO {
     // Configure CANcoder: report 0..1 rotations
     var encoderConfig = new CANcoderConfiguration();
     encoderConfig.MagnetSensor.SensorDirection =
-        turnEncoderInverted
+        turnEncoderInverted[module]
             ? SensorDirectionValue.Clockwise_Positive
             : SensorDirectionValue.CounterClockwise_Positive;
     encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 1.0;
